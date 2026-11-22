@@ -1,30 +1,24 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 
-int n;
-int a[10];
+int n, a[100];
+void Try(int i){
+    for (int j = 0; j <= 1; j++){
+        a[i] = j;
+        a[n-i+1] = j;
 
-void backtrack(int i){
-    if (i >= (n+1)/2){
-        for (int j = 0; j < n; j++){
-            cout << a[j] << " ";
+        if (i == (n+1)/2){
+            for (int i = 1; i <= n; i++){
+                cout << a[i] << " ";
+            }
+            cout << endl;
         }
-        cout << endl;
-        return;
-    }
-
-    for (int val = 0; val <= 1; val++){
-        a[i] = val;
-        a[n-1-i] = val;
-
-        backtrack(i+1);
+        else {
+            Try(i+1);
+        }
     }
 }
-
 int main(){
     cin >> n;
-
-    backtrack(0);
-
-    return 0;
+    Try(1);
 }
