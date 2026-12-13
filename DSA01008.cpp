@@ -10,19 +10,17 @@ void Try(int i){
             cnt++;
         }
 
-        if (cnt <= k){
-            if (i == n){
-                if (cnt == k){
-                    for (int i = 1; i <= n; i++){
-                        cout << a[i];
-                    }
-                    cout << endl;
+        if (i == n){
+            if (cnt == k){
+                for (int i = 1; i <= n; i++){
+                    cout << a[i];
                 }
+                cout << endl;
             }
-            else {
-                Try(i+1);
-            }
-            
+        }
+        
+        else {
+            Try(i+1);
         }
         if (a[i] == 1){
             cnt--;
