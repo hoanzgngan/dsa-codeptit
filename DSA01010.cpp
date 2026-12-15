@@ -41,10 +41,10 @@ int main(){
                         break;
                     }
                 }
-                if (!found) cnt++;
+                if (found == false) cnt++;
             }
 
-            cout << cnt << "\n";
+            cout << cnt << endl;
         }
     }
 }
